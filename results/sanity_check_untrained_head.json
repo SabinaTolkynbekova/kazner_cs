@@ -1,0 +1,13 @@
+{
+  "experiment": "untrained_head_sanity_check",
+  "split": "validation",
+  "sentences": 11167,
+  "loss": 3.6112701892852783,
+  "precision": 0.003544388052250603,
+  "recall": 0.015797671141437365,
+  "f1": 0.005789774117263312,
+  "macro_f1": 0.0006204259967231021,
+  "weighted_f1": 0.0019476029304535565,
+  "f1_strict": 0.0,
+  "token_accuracy": 0.0006036077168925036
+}

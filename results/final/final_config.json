@@ -1,0 +1,17 @@
+{
+  "learning_rate": 5e-05,
+  "batch_size": 16,
+  "max_epochs": 3,
+  "early_stopping_patience": 1,
+  "warmup_fraction": 0.1,
+  "weight_decay": 0.01,
+  "optimizer": "AdamW",
+  "scheduler": "linear",
+  "fp16": true,
+  "max_length": 256,
+  "seeds": [
+    42
+  ],
+  "selection": "best validation F1 (epoch)",
+  "selected_from": "learning curve, n=20000"
+}

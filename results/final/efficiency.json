@@ -1,0 +1,28 @@
+{
+  "parameters_total": 277492275,
+  "model_size_mb_fp32": 1109.9691,
+  "hardware": "NVIDIA GeForce RTX 4080 SUPER",
+  "framework": "PyTorch 2.6.0+cu124, Transformers 5.24.1",
+  "train_runtime_min_per_seed": [
+    15.98
+  ],
+  "epochs_run_per_seed": [
+    3
+  ],
+  "peak_gpu_memory_gb_per_seed": [
+    5.60484096
+  ],
+  "batch_size": 16,
+  "max_length": 256,
+  "test_throughput_sentences_per_s": [
+    4610.104
+  ],
+  "latency_ms_batch1_median": 2.008037641644478,
+  "latency_ms_batch1_p95": 2.1680686622858047,
+  "latency_device": "cuda",
+  "cpu_latency_ms_batch1_median": 10.54916251450777,
+  "cpu_latency_ms_batch1_p95": 12.683842051774263,
+  "hparam_runs": 21,
+  "learning_curve_runs": 10,
+  "final_runs": 1
+}

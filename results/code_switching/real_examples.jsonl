@@ -1,0 +1,8 @@
+{"text": "Мен вчера на работе очень устал болдым", "entities": [{"text": "вчера", "type": "DATE", "start": 1, "end": 1, "confidence": 0.9994091987609863}]}
+{"text": "Бүгін meeting бар, забыла совсем", "entities": [{"text": "Бүгін", "type": "DATE", "start": 0, "end": 0, "confidence": 0.9997624754905701}]}
+{"text": "Жақсы проект получился, молодец!", "entities": []}
+{"text": "Deadline завтра, үлгермеймін деп қорқамын", "entities": [{"text": "завтра", "type": "DATE", "start": 1, "end": 1, "confidence": 0.992548406124115}]}
+{"text": "Алматыда weather жақсы бүгін", "entities": [{"text": "Алматыда", "type": "GPE", "start": 0, "end": 0, "confidence": 0.9993802309036255}, {"text": "бүгін", "type": "DATE", "start": 3, "end": 3, "confidence": 0.9991047978401184}]}
+{"text": "Отчёт дайын, отправляю сейчас", "entities": []}
+{"text": "Ұйықтағым келеді, не могу сосредоточиться", "entities": []}
+{"text": "Кофе ішейік, давай встретимся в 3", "entities": [{"text": "3", "type": "CARDINAL", "start": 6, "end": 6, "confidence": 0.9926620721817017}]}

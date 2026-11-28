@@ -1,0 +1,5 @@
+model,split,sentences,token_accuracy,precision,recall,f1,macro_f1,f1_strict
+Most-frequent-tag baseline,validation,11167,0.9120,0.4273,0.5975,0.4983,0.4111,0.5689
+XLM-R base fine-tuned (1 seed),validation,11167,0.9907,0.9580,0.9620,0.9600,0.8621,0.9624
+Most-frequent-tag baseline,test,11307,0.9112,0.4207,0.5939,0.4925,0.3995,0.5639
+XLM-R base fine-tuned (1 seed),test,11307,0.9910,0.9572,0.9648,0.9610,0.8621,0.9636
