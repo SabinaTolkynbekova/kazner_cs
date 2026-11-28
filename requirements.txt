@@ -1,0 +1,14 @@
+# Minimum versions. Exact versions of each run are recorded in results/env.json (Cell 0).
+torch>=2.1
+transformers>=4.46
+datasets>=3.0
+accelerate>=0.26
+huggingface_hub>=0.23
+seqeval==1.2.2
+numpy
+pandas
+matplotlib
+tabulate
+# running the notebook headless on a server
+papermill
+ipykernel

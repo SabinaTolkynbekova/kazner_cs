@@ -1,0 +1,16 @@
+# Environments
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Large / regenerable files (the dataset is downloaded by Cell 1, checkpoints are temporary)
+data/kaznerd/
+checkpoints/
+checkpoints_final/
+models/
+run.log
+run.pid
+
+# Secrets (none are needed by this project)
+.env
+*.log
