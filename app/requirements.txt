@@ -1,0 +1,4 @@
+spaces
+torch>=2.8
+transformers>=4.46
+gradio>=5.0

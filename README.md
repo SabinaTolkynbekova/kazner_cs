@@ -4,6 +4,10 @@ Fine-tuning `xlm-roberta-base` for named entity recognition on the Kazakh KazNER
 learning rate and batch size, a learning curve, a most-frequent-tag baseline, a single held-out test evaluation,
 error analysis, a Kazakh–Russian code-switching stress test and a web demo.
 
+**Live demo:** [huggingface.co/spaces/Sabi01/kazner-cs](https://huggingface.co/spaces/Sabi01/kazner-cs) ·
+**Model:** [huggingface.co/Sabi01/kazner-cs-model](https://huggingface.co/Sabi01/kazner-cs-model) ·
+**Test F1:** 0.961 (baseline 0.493)
+
 ## Task
 
 | | |
@@ -21,7 +25,7 @@ error analysis, a Kazakh–Russian code-switching stress test and a web demo.
 kazner_infer.py          Inference code shared by the notebook demo, the CLI and the web app
 predict.py               Command-line inference
 app/                     Gradio web demo (ready for a Hugging Face Space)
-docs/                    Pipeline diagram, dataset card, deployment guide, defense Q&A
+docs/                    Technical documentation (start: docs/TECHNICAL_DOCUMENTATION.md), pipeline, dataset card, deployment, Q&A
 tools/build_notebook.py  Script that generates the notebook (single source of truth for its cells)
 run_on_server.sh         Runs the whole notebook headless on a Linux GPU server
 requirements.txt         Dependencies (exact versions of each run are saved to results/env.json)
@@ -54,6 +58,10 @@ Details: [docs/dataset_card.md](docs/dataset_card.md).
 
 ## Method
 
+Pipeline: raw text → word segmentation → XLM-R SentencePiece tokenization (IDs, attention mask) → encoder forward pass
+→ linear head, softmax over 51 tags → cross-entropy loss → AdamW updates → seqeval evaluation → inference
+(`kazner_infer.py`).
+
 - **Preprocessing:** the corpus is already word-tokenized and labeled; no lower-casing, stemming or stop-word removal
   (casing and suffixes are informative). Exact and near-duplicate sentences across splits are measured (Cell 4).
 - **Tokenization:** XLM-R SentencePiece (250K subwords), max 256 subwords, dynamic padding, attention masks; the label
@@ -63,6 +71,8 @@ Details: [docs/dataset_card.md](docs/dataset_card.md).
 - **Training:** AdamW, weight decay 0.01, linear warmup (10%) + linear decay, fp16, early stopping on validation F1,
   best epoch restored. Learning rate and batch size selected by 7 configurations × 3 seeds on 1,000 sentences and a
   learning curve (1K / 5K / 20K); the final model is trained on the full train set.
+- **Checkpoint selection:** validation F1 after every epoch, best epoch restored (`load_best_model_at_end`); the test
+  set is never used for selection. Hardware: NVIDIA RTX 4080 SUPER, PyTorch + Hugging Face Transformers.
 - **Evaluation:** entity-level exact-match precision, recall, micro-/macro-/weighted-F1 and strict-IOB2 F1 (seqeval);
   the test set is used once, after all selection. Baseline: most-frequent tag per word.
 
@@ -72,17 +82,21 @@ Pipeline diagram and where each step lives in the code: [docs/pipeline.md](docs/
 
 **Headline results** (KazNERD test split, 11,307 sentences, entity-level exact match, seqeval):
 
-| Model | Precision | Recall | F1 | Macro-F1 |
-|---|---|---|---|---|
-| Most-frequent-tag baseline | 0.421 | 0.594 | 0.493 | 0.400 |
-| **XLM-R base, fine-tuned (this project)** | **0.957** | **0.965** | **0.961** | **0.862** |
-| XLM-R large, KazNERD paper (reported, not re-run) | — | — | 0.972 | — |
+| Model | Token acc. | Precision | Recall | F1 | Macro-F1 | Test n |
+|---|---|---|---|---|---|---|
+| Most-frequent-tag baseline | 0.911 | 0.421 | 0.594 | 0.493 | 0.400 | 13,508 entities |
+| **XLM-R base, fine-tuned (this project)** | **0.991** | **0.957** | **0.965** | **0.961** | **0.862** | 13,508 entities |
+| XLM-R large, KazNERD paper (reported, not re-run; not like-for-like) | — | — | — | 0.972 | — | — |
+
+Token accuracy is dominated by the `O` tag (≈80% of words), so entity-level F1 is the main metric.
 
 - Test F1 on the 10,976 test sentences with no near-duplicate in train: 0.960.
 - Recall: entities seen in train 0.981, new word forms of seen entities 0.928, unseen entities 0.901.
 - Code-switching stress test: F1 0.961 → 0.946 with 15% Russian words.
 - Latency: 2.0 ms per sentence on GPU (RTX 4080 SUPER), 10.5 ms on CPU; final training 16 min.
-- Final model: lr 5e-5, batch 16, 1 seed, 3 epochs (time budget).
+- Final model: lr 5e-5, batch 16, 1 seed, 3 epochs, 277.5M parameters. Because of time on a shared GPU the run switched
+  to the `colab` profile for the final model; run-to-run variation was measured in the hyperparameter study
+  (std ≤ 0.008 F1 for the best configurations).
 
 All numbers are produced by the notebook and collected in **[results/RESULTS.md](results/RESULTS.md)** (Cell 36). Files produced by a full run:
 
